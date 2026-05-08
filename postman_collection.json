@@ -1,0 +1,858 @@
+{
+  "info": {
+    "_postman_id": "career-job-portal-api",
+    "name": "Career Job Portal API",
+    "description": "Valid Postman collection for the Laravel Job Board API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register as Candidate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('candidateToken', json.data.token);",
+                  "  pm.collectionVariables.set('candidateId', json.data.user.id);",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"John Doe\",\"email\":\"candidate@example.com\",\"password\":\"Password@123\",\"password_confirmation\":\"Password@123\",\"headline\":\"Senior Software Engineer\",\"phone\":\"+1-555-123-4567\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/auth/register/candidate"
+          }
+        },
+        {
+          "name": "Register as Employer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('employerToken', json.data.token);",
+                  "  pm.collectionVariables.set('employerId', json.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Tech Company Inc\",\"email\":\"hr@techcompany.com\",\"password\":\"Password@123\",\"password_confirmation\":\"Password@123\",\"company_name\":\"Tech Company Inc\",\"website\":\"https://techcompany.com\",\"industry\":\"Technology\",\"location\":\"San Francisco, CA\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/auth/register/employer"
+          }
+        },
+        {
+          "name": "Login as Candidate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "  pm.collectionVariables.set('candidateToken', json.data.token);",
+                  "  pm.collectionVariables.set('userId', json.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"candidate@example.com\",\"password\":\"Password@123\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login as Employer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('employerToken', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"hr@techcompany.com\",\"password\":\"Password@123\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('adminToken', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@example.com\",\"password\":\"password\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public - Jobs and Browse",
+      "item": [
+        {
+          "name": "Get All Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/api/v1/jobs?page=1&per_page=15"
+          }
+        },
+        {
+          "name": "Search Jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/api/v1/jobs/search?q=Laravel&work_type=remote"
+          }
+        },
+        {
+          "name": "Get Job Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/api/v1/jobs/{{jobSlug}}"
+          }
+        },
+        {
+          "name": "Get Job Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/api/v1/categories"
+          }
+        },
+        {
+          "name": "Get Technologies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/api/v1/technologies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidate - Profile and Applications",
+      "item": [
+        {
+          "name": "Get Candidate Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/candidate/profile"
+          }
+        },
+        {
+          "name": "Update Candidate Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"headline\":\"Full Stack Developer\",\"bio\":\"Experienced full-stack developer with 5+ years of experience\",\"phone\":\"+1-555-987-6543\",\"linkedin_url\":\"https://linkedin.com/in/johndoe\",\"portfolio_url\":\"https://johndoe.dev\",\"experience_years\":5}"
+            },
+            "url": "{{BASE_URL}}/api/v1/candidate/profile"
+          }
+        },
+        {
+          "name": "Upload Resume",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{BASE_URL}}/api/v1/candidate/profile/resume"
+          }
+        },
+        {
+          "name": "Get My Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/candidate/applications?page=1&per_page=10"
+          }
+        },
+        {
+          "name": "Apply for Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"resume_path\":\"/resumes/user_1_resume.pdf\",\"cover_letter\":\"I am very interested in this position.\",\"contact_email\":\"candidate@example.com\",\"contact_phone\":\"+1-555-123-4567\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/candidate/applications/{{jobId}}"
+          }
+        },
+        {
+          "name": "Withdraw Application",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/candidate/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/candidate/notifications?page=1&per_page=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employer - Profile and Jobs",
+      "item": [
+        {
+          "name": "Get Employer Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/profile"
+          }
+        },
+        {
+          "name": "Update Employer Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"company_name\":\"Tech Company Inc\",\"company_description\":\"Leading technology solutions provider for enterprise clients\",\"website\":\"https://techcompany.com\",\"industry\":\"Technology\",\"company_size\":\"500-1000\",\"location\":\"San Francisco, CA\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/profile"
+          }
+        },
+        {
+          "name": "Upload Company Logo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "logo",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/profile/logo"
+          }
+        },
+        {
+          "name": "Create Job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('jobId', json.data.id);",
+                  "  pm.collectionVariables.set('jobSlug', json.data.slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Senior Backend Engineer\",\"description\":\"We are looking for a Senior Backend Engineer to join our team.\",\"responsibilities\":\"Design and develop scalable backend systems.\",\"requirements\":\"5+ years of experience with PHP/Laravel.\",\"benefits\":\"Competitive salary and remote work.\",\"salary_min\":100000,\"salary_max\":150000,\"salary_currency\":\"USD\",\"location\":\"San Francisco, CA\",\"work_type\":\"remote\",\"experience_level\":\"senior\",\"application_deadline\":\"2026-06-05\",\"category_id\":1,\"technology_ids\":[1,2,3]}"
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/jobs"
+          }
+        },
+        {
+          "name": "Get My Jobs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/jobs?page=1&per_page=10"
+          }
+        },
+        {
+          "name": "Get Job",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Senior Backend Engineer - Updated\",\"description\":\"Updated description.\",\"responsibilities\":\"Updated responsibilities.\",\"requirements\":\"Updated requirements.\",\"benefits\":\"Updated benefits.\",\"salary_min\":120000,\"salary_max\":160000,\"salary_currency\":\"USD\",\"location\":\"San Francisco, CA\",\"work_type\":\"hybrid\",\"experience_level\":\"senior\",\"application_deadline\":\"2026-06-15\",\"category_id\":1,\"technology_ids\":[1,2,3,4]}"
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Delete Job",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Get Job Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/jobs/{{jobId}}/applications?page=1&per_page=10"
+          }
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"accepted\",\"employer_notes\":\"Great candidate. We would like to move forward.\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Get Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/analytics"
+          }
+        },
+        {
+          "name": "Get Job Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/employer/analytics/{{jobId}}"
+          }
+        },
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"gateway\":\"stripe\",\"amount\":9900,\"currency\":\"USD\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/employer/payments/{{applicationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Management",
+      "item": [
+        {
+          "name": "Get All Jobs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/jobs?page=1&per_page=15&status=pending"
+          }
+        },
+        {
+          "name": "Approve Job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/jobs/{{jobId}}/approve"
+          }
+        },
+        {
+          "name": "Reject Job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/jobs/{{jobId}}/reject"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/users?page=1&per_page=15"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Get All Comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/comments?page=1&per_page=15"
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/comments/{{commentId}}"
+          }
+        },
+        {
+          "name": "Get System Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/admin/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments - Shared",
+      "item": [
+        {
+          "name": "Get Job Comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/jobs/{{jobId}}/comments?page=1&per_page=10"
+          }
+        },
+        {
+          "name": "Post Comment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('commentId', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\":\"This is a great opportunity.\"}"
+            },
+            "url": "{{BASE_URL}}/api/v1/jobs/{{jobId}}/comments"
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/api/v1/comments/{{commentId}}"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "candidateToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "employerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "candidateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "employerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "jobSlug",
+      "value": "senior-backend-engineer",
+      "type": "string"
+    },
+    {
+      "key": "applicationId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "commentId",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
